@@ -4,13 +4,15 @@ import { EnhancedAudioManager } from '../ts/services/enhanced-audio-manager';
 
 // Mock Howler
 vi.mock('howler', () => ({
-  Howl: vi.fn().mockImplementation(() => ({
-    play: vi.fn(),
-    stop: vi.fn(),
-    playing: vi.fn().mockReturnValue(false),
-    volume: vi.fn(),
-    unload: vi.fn(),
-  })),
+  Howl: vi.fn().mockImplementation(() => {
+    return {
+      play: vi.fn(),
+      stop: vi.fn(),
+      playing: vi.fn().mockReturnValue(false),
+      volume: vi.fn(),
+      unload: vi.fn(),
+    };
+  }),
   Howler: {
     volume: vi.fn(),
   },
@@ -45,8 +47,12 @@ beforeEach(() => {
   // Mock AudioContext
   global.window = {
     ...global.window,
-    AudioContext: vi.fn().mockImplementation(() => mockAudioContext),
-    webkitAudioContext: vi.fn().mockImplementation(() => mockAudioContext),
+    AudioContext: vi.fn().mockImplementation(() => {
+      return mockAudioContext;
+    }),
+    webkitAudioContext: vi.fn().mockImplementation(() => {
+      return mockAudioContext;
+    }),
   } as any;
 
   // Mock console
